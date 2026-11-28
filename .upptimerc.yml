@@ -9,17 +9,19 @@ sites:
     url: https://capitalist.pk/docs/
   - name: Capitalist Charts documentation
     url: https://capitalist.pk/docs/widgets/
-  # Widget endpoints: enabled when the widgets launch.
-  # - name: Widget loader
-  #   url: https://capitalist.pk/widgets/v1/loader.js
-  # - name: Widget loader (jsDelivr fallback)
-  #   url: https://cdn.jsdelivr.net/npm/@capitalist-charts/elements@1/cdn/loader.js
+  - name: Capitalist Charts widgets
+    url: https://capitalist.pk/widgets
+  - name: Widget loader
+    url: https://capitalist.pk/widgets/v1/loader.js
+  - name: Widget loader (jsDelivr fallback)
+    url: https://cdn.jsdelivr.net/npm/@capitalist-charts/elements@1/cdn/loader.js
+  - name: Series view
+    url: https://capitalist.pk/w/v/series/PSX/OGDC/1Y.json
+  # Live price snapshots: enabled when live publishing is switched on.
   # - name: Data config
   #   url: https://capitalist.pk/w/config.json
   # - name: PSX quote snapshot
   #   url: https://capitalist.pk/w/snap/PSX/OGDC.json
-  # - name: Series view
-  #   url: https://capitalist.pk/w/v/series/PSX/OGDC/1Y.json
 
 status-website:
   baseUrl: /Capitalist-Charts-Status
