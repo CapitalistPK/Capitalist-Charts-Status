@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Capitalist Charts status</title>
+<meta name="description" content="Live availability, uptime history and response times for capitalist.pk and the Capitalist Charts widgets.">
+<link rel="icon" href="https://capitalist.pk/icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Noto+Serif:wght@400;700&display=swap">
+<style>
+:root{
+  --bg:#faf9fa;--surface:#fff;--surface-2:#f5f3f4;--text:#1b1c1d;--muted:#434653;--faint:#737784;
+  --border:#e3e2e3;--border-strong:#c3c6d5;--primary:#094cb2;--primary-soft:#d9e2ff;--on-primary:#fff;
+  --up:#166534;--up-soft:#d1fae5;--down:#ba1a1a;--down-soft:#ffdad6;--warn:#d97706;--warn-soft:#fffbeb;
+  --empty:#e9e8e9;--shadow:0 1px 2px rgba(27,28,29,.04),0 8px 24px rgba(30,41,59,.06);
+  --hero-a:#094cb2;--hero-b:#2259bf;
+}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#000;--surface:#0e0e0e;--surface-2:#141414;--text:#ebebeb;--muted:#a3a3a3;--faint:#828282;
+  --border:#1c1c1c;--border-strong:#262626;--primary:#b1c5ff;--primary-soft:#0d2350;--on-primary:#00295f;
+  --up:#4edea3;--up-soft:#0d3a2c;--down:#ff6b6b;--down-soft:#5c1a1a;--warn:#fbbf24;--warn-soft:#3a2a05;
+  --empty:#1c1c1c;--shadow:none;--hero-a:#0b1a3a;--hero-b:#0d2350;
+}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font:15px/1.55 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--primary);text-decoration:none}a:hover{text-decoration:underline}
+h1,h2,h3{font-family:"Noto Serif",Georgia,serif;letter-spacing:-.01em;margin:0}
+.wrap{max-width:920px;margin:0 auto;padding:0 20px}
+.num{font-variant-numeric:tabular-nums}
+header.top{background:var(--surface);border-bottom:1px solid var(--border)}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;height:60px;gap:12px}
+.brand{display:flex;align-items:center;gap:10px;color:var(--text);font-weight:600}
+.brand img{width:28px;height:28px}
+.brand small{display:block;font-weight:400;color:var(--muted);font-size:12px;line-height:1.2}
+nav.links{display:flex;gap:18px;font-size:14px}
+nav.links a{color:var(--muted)}
+.hero{background:linear-gradient(135deg,var(--hero-a),var(--hero-b));color:#fff;padding:40px 0 72px}
+.hero h1{font-size:30px;line-height:1.2}
+.hero p{margin:8px 0 0;opacity:.85;max-width:620px}
+.overall{margin-top:-44px;background:var(--surface);border:1px solid var(--border);border-radius:16px;box-shadow:var(--shadow);padding:20px 22px;display:flex;align-items:center;gap:16px}
+.pulse{width:14px;height:14px;border-radius:50%;flex:none;position:relative;background:var(--up)}
+.pulse::after{content:"";position:absolute;inset:-6px;border-radius:50%;background:currentColor;opacity:.18;animation:p 2.2s ease-out infinite}
+.overall.ok .pulse{background:var(--up);color:var(--up)}
+.overall.bad .pulse{background:var(--down);color:var(--down)}
+.overall.warn .pulse{background:var(--warn);color:var(--warn)}
+@keyframes p{0%{transform:scale(.6);opacity:.35}100%{transform:scale(1.6);opacity:0}}
+@media (prefers-reduced-motion:reduce){.pulse::after{animation:none}}
+.overall h2{font-size:20px}
+.overall .meta{margin-left:auto;text-align:right;color:var(--muted);font-size:13px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:18px 0 6px}
+.stat{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:14px 16px}
+.stat b{display:block;font-size:22px;font-weight:600}
+.stat span{color:var(--muted);font-size:12.5px}
+section{margin:30px 0}
+.sec-head{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:12px}
+.sec-head h2{font-size:20px}
+.sec-head span{color:var(--muted);font-size:13px}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:14px;box-shadow:var(--shadow);overflow:hidden}
+.svc{padding:18px 20px;border-top:1px solid var(--border)}
+.svc:first-child{border-top:0}
+.svc-top{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.svc-name{font-weight:600}
+.svc-url{color:var(--faint);font-size:12.5px;display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:420px}
+.pill{margin-left:auto;display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:3px 10px;font-size:12.5px;font-weight:600}
+.pill::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+.pill.up{color:var(--up);background:var(--up-soft)}
+.pill.down{color:var(--down);background:var(--down-soft)}
+.pill.degraded{color:var(--warn);background:var(--warn-soft)}
+.bars{display:grid;grid-template-columns:repeat(90,1fr);gap:2px;margin:14px 0 6px;height:34px}
+.bar{border-radius:2px;background:var(--up);opacity:.9;position:relative}
+.bar.partial{background:var(--warn)}.bar.major{background:var(--down)}.bar.none{background:var(--empty)}
+.bar:hover{opacity:1;outline:2px solid var(--text);outline-offset:1px}
+.bar-foot{display:flex;justify-content:space-between;color:var(--faint);font-size:12px}
+.svc-metrics{display:flex;gap:22px;margin-top:12px;flex-wrap:wrap;font-size:13px;color:var(--muted)}
+.svc-metrics b{color:var(--text);font-weight:600}
+#tip{position:fixed;pointer-events:none;background:var(--text);color:var(--bg);font-size:12px;padding:6px 9px;border-radius:6px;opacity:0;transition:opacity .1s;z-index:9;white-space:nowrap}
+.inc{padding:16px 20px;border-top:1px solid var(--border);display:flex;gap:14px;align-items:flex-start}
+.inc:first-child{border-top:0}
+.inc .dot{width:10px;height:10px;border-radius:50%;margin-top:6px;flex:none;background:var(--down)}
+.inc.closed .dot{background:var(--up)}
+.inc h3{font:600 14.5px/1.4 Inter,sans-serif}
+.inc p{margin:2px 0 0;color:var(--muted);font-size:13px}
+.empty{padding:22px 20px;color:var(--muted)}
+.legend{display:flex;gap:14px;color:var(--muted);font-size:12.5px;margin-top:10px;flex-wrap:wrap}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+footer{border-top:1px solid var(--border);margin-top:40px;padding:22px 0 40px;color:var(--muted);font-size:13px}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.skeleton{background:linear-gradient(90deg,var(--surface-2),var(--border),var(--surface-2));background-size:200% 100%;animation:s 1.4s infinite;border-radius:8px;height:120px}
+@keyframes s{to{background-position:-200% 0}}
+@media (max-width:720px){
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .hero h1{font-size:24px}
+  .overall{flex-wrap:wrap}.overall .meta{margin-left:0;text-align:left;width:100%}
+  .bars{grid-template-columns:repeat(45,1fr)}.bars .old{display:none}
+  .svc-url{max-width:220px}
+  nav.links{display:none}
+}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="https://capitalist.pk"><img src="https://capitalist.pk/icon.svg" alt="" width="28" height="28"><span>Capitalist<small>System status</small></span></a>
+  <nav class="links"><a href="https://capitalist.pk/docs/widgets/">Capitalist Charts docs</a><a href="https://github.com/CapitalistPK/Capitalist-Charts">GitHub</a><a href="https://capitalist.pk">capitalist.pk</a></nav>
+</div></header>
+
+<div class="hero"><div class="wrap">
+  <h1>Capitalist Charts status</h1>
+  <p>Live availability for capitalist.pk and the Capitalist Charts widgets, checked every five minutes from outside our network.</p>
+</div></div>
+
+<main class="wrap">
+  <div class="overall" id="overall"><div class="pulse"></div><div><h2 id="overall-title">Checking services…</h2><div id="overall-sub" style="color:var(--muted);font-size:13.5px"></div></div><div class="meta" id="updated"></div></div>
+
+  <div class="stats" id="stats"></div>
+
+  <section>
+    <div class="sec-head"><h2>Services</h2><span>Last 90 days</span></div>
+    <div class="card" id="services"><div class="skeleton"></div></div>
+    <div class="legend"><span><i style="background:var(--up)"></i>No downtime</span><span><i style="background:var(--warn)"></i>Under 30 min down</span><span><i style="background:var(--down)"></i>30 min or more down</span><span><i style="background:var(--empty)"></i>No data</span></div>
+  </section>
+
+  <section>
+    <div class="sec-head"><h2>Incidents</h2><span>Opened automatically when a check fails</span></div>
+    <div class="card" id="incidents"><div class="empty">Loading incident history…</div></div>
+  </section>
+</main>
+
+<footer><div class="wrap">
+  <span>Checks run on GitHub Actions, independent of Capitalist's servers and CDN.</span>
+  <span><a href="https://github.com/CapitalistPK/Capitalist-Charts-Status">Data and history</a></span>
+</div></footer>
+<div id="tip" role="tooltip"></div>
+
+<script>
+const REPO = 'CapitalistPK/Capitalist-Charts-Status';
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pct = (s) => parseFloat(String(s).replace('%','')) || 0;
+const ago = (iso) => { const m = Math.round((Date.now() - new Date(iso)) / 60000); return m < 1 ? 'just now' : m < 60 ? m + ' min ago' : m < 1440 ? Math.round(m/60) + ' h ago' : Math.round(m/1440) + ' d ago'; };
+const fmtDate = (d) => d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+const dur = (a, b) => { const m = Math.max(1, Math.round((new Date(b) - new Date(a)) / 60000)); return m < 60 ? m + ' min' : (m/60).toFixed(1) + ' h'; };
+
+async function load() {
+  const [summary, issues] = await Promise.all([
+    fetch('history/summary.json', { cache: 'no-store' }).then((r) => r.json()),
+    fetch(`https://api.github.com/repos/${REPO}/issues?state=all&labels=status&per_page=20`).then((r) => r.ok ? r.json() : []).catch(() => []),
+  ]);
+  const hidden = new Set(['google','wikipedia','hacker-news','secret-site']);
+  const sites = summary.filter((s) => !hidden.has(s.slug));
+  const down = sites.filter((s) => s.status === 'down');
+  const degraded = sites.filter((s) => s.status === 'degraded');
+  const box = $('overall');
+  if (down.length) { box.className = 'overall bad'; $('overall-title').textContent = down.length === 1 ? `${down[0].name} is down` : `${down.length} services are down`; $('overall-sub').textContent = 'We are notified automatically and are looking into it.'; }
+  else if (degraded.length) { box.className = 'overall warn'; $('overall-title').textContent = 'Some services are slow'; $('overall-sub').textContent = degraded.map((s) => s.name).join(', '); }
+  else { box.className = 'overall ok'; $('overall-title').textContent = 'All systems operational'; $('overall-sub').textContent = `${sites.length} services checked every five minutes`; }
+
+  const avg = (k) => sites.length ? sites.reduce((a, s) => a + pct(s[k]), 0) / sites.length : 0;
+  const avgTime = sites.length ? Math.round(sites.reduce((a, s) => a + (s.timeDay || 0), 0) / sites.length) : 0;
+  const open = issues.filter((i) => i.state === 'open').length;
+  $('stats').innerHTML = [
+    [avg('uptimeDay').toFixed(2) + '%', 'Uptime, 24 hours'],
+    [avg('uptimeMonth').toFixed(2) + '%', 'Uptime, 30 days'],
+    [avgTime + ' ms', 'Average response, 24 hours'],
+    [String(open), open === 1 ? 'Open incident' : 'Open incidents'],
+  ].map(([v, l]) => `<div class="stat"><b class="num">${esc(v)}</b><span>${esc(l)}</span></div>`).join('');
+
+  const today = new Date(); today.setUTCHours(0,0,0,0);
+  $('services').innerHTML = sites.map((s) => {
+    const bars = [];
+    for (let i = 89; i >= 0; i--) {
+      const d = new Date(today); d.setUTCDate(d.getUTCDate() - i);
+      const key = d.toISOString().slice(0, 10);
+      const mins = (s.dailyMinutesDown || {})[key] || 0;
+      const noData = d < new Date('2026-11-28T00:00:00Z');
+      const cls = noData ? 'none' : mins >= 30 ? 'major' : mins > 0 ? 'partial' : '';
+      const label = noData ? `${fmtDate(d)}: no data` : mins ? `${fmtDate(d)}: ${mins} min down` : `${fmtDate(d)}: no downtime`;
+      bars.push(`<div class="bar ${cls}${i >= 45 ? ' old' : ''}" data-tip="${esc(label)}"></div>`);
+    }
+    return `<div class="svc">
+      <div class="svc-top"><div><span class="svc-name">${esc(s.name)}</span><a class="svc-url" href="${esc(s.url)}">${esc(s.url.replace(/^https?:\/\//,''))}</a></div>
+      <span class="pill ${esc(s.status)}">${s.status === 'up' ? 'Operational' : s.status === 'down' ? 'Down' : 'Degraded'}</span></div>
+      <div class="bars" aria-label="Daily uptime for the last 90 days">${bars.join('')}</div>
+      <div class="bar-foot"><span>90 days ago</span><span class="num">${esc(s.uptimeMonth)} uptime (30 days)</span><span>Today</span></div>
+      <div class="svc-metrics"><span>24 h <b class="num">${esc(s.uptimeDay)}</b></span><span>7 d <b class="num">${esc(s.uptimeWeek)}</b></span><span>1 y <b class="num">${esc(s.uptimeYear)}</b></span><span>Response <b class="num">${s.timeDay} ms</b></span></div>
+    </div>`;
+  }).join('') || '<div class="empty">No services configured.</div>';
+
+  const shown = issues.slice(0, 10);
+  $('incidents').innerHTML = shown.length ? shown.map((i) => {
+    const title = i.title.replace(/^[^\w]+/u, '').trim();
+    const when = new Date(i.created_at);
+    const status = i.state === 'open' ? `Ongoing since ${fmtDate(when)}, ${when.toISOString().slice(11,16)} UTC` : `Resolved after ${dur(i.created_at, i.closed_at)} · ${fmtDate(when)}`;
+    return `<div class="inc ${i.state === 'closed' ? 'closed' : ''}"><span class="dot"></span><div><h3><a href="${esc(i.html_url)}">${esc(title)}</a></h3><p>${esc(status)}</p></div></div>`;
+  }).join('') : '<div class="empty">No incidents recorded.</div>';
+
+  $('updated').innerHTML = `Checked every 5 minutes<br><span class="num">Data refreshed ${new Date().toLocaleTimeString('en-GB', {hour:'2-digit', minute:'2-digit'})}</span>`;
+}
+
+const tip = $('tip');
+document.addEventListener('mouseover', (e) => { const t = e.target.closest('[data-tip]'); if (!t) { tip.style.opacity = 0; return; } tip.textContent = t.dataset.tip; tip.style.opacity = 1; });
+document.addEventListener('mousemove', (e) => { tip.style.left = Math.min(e.clientX + 12, innerWidth - tip.offsetWidth - 8) + 'px'; tip.style.top = (e.clientY + 14) + 'px'; });
+
+load().catch(() => { $('overall-title').textContent = 'Status data is temporarily unavailable'; $('services').innerHTML = '<div class="empty">Could not load the latest checks. Try again in a minute.</div>'; });
+setInterval(() => load().catch(() => {}), 60000);
+</script>
+</body>
+</html>
