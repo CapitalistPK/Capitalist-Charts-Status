@@ -40,19 +40,19 @@
     "url": "https://capitalist.pk/docs/widgets/",
     "icon": "https://icons.duckduckgo.com/ip3/capitalist.pk.ico",
     "slug": "capitalist-charts-documentation",
-    "status": "down",
-    "uptime": "4.04%",
-    "uptimeDay": "4.04%",
-    "uptimeWeek": "4.04%",
-    "uptimeMonth": "4.04%",
-    "uptimeYear": "4.04%",
-    "time": 521,
-    "timeDay": 521,
-    "timeWeek": 521,
-    "timeMonth": 521,
-    "timeYear": 521,
+    "status": "up",
+    "uptime": "1.54%",
+    "uptimeDay": "1.54%",
+    "uptimeWeek": "1.54%",
+    "uptimeMonth": "1.54%",
+    "uptimeYear": "1.54%",
+    "time": 441,
+    "timeDay": 441,
+    "timeWeek": 441,
+    "timeMonth": 441,
+    "timeYear": 441,
     "dailyMinutesDown": {
-      "2026-11-28": 5
+      "2026-11-28": 19
     }
   }
 ]
