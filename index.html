@@ -145,7 +145,7 @@ const dur = (a, b) => { const m = Math.max(1, Math.round((new Date(b) - new Date
 
 async function load() {
   const [summary, issues] = await Promise.all([
-    fetch('history/summary.json', { cache: 'no-store' }).then((r) => r.json()),
+    fetch(`https://raw.githubusercontent.com/${REPO}/master/history/summary.json`, { cache: 'no-store' }).catch(() => fetch('history/summary.json')).then((r) => r.json()),
     fetch(`https://api.github.com/repos/${REPO}/issues?state=all&labels=status&per_page=20`).then((r) => r.ok ? r.json() : []).catch(() => []),
   ]);
   const hidden = new Set(['google','wikipedia','hacker-news','secret-site']);
