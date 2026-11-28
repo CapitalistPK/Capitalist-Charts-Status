@@ -24,6 +24,11 @@ sites:
 status-website:
   baseUrl: /Capitalist-Charts-Status
   name: Capitalist Charts status
+  logoUrl: https://capitalist.pk/icon.svg
+  logoHref: https://capitalist.pk
+  favicon: https://capitalist.pk/icon.svg
+  faviconSvg: https://capitalist.pk/icon.svg
+  theme: light
   introTitle: "Capitalist Charts status"
   introMessage: Live availability and response times for capitalist.pk and the Capitalist Charts widgets, checked every five minutes from outside our network.
   navbar:
@@ -33,3 +38,19 @@ status-website:
       href: https://github.com/CapitalistPK/Capitalist-Charts
     - title: capitalist.pk
       href: https://capitalist.pk
+  # Capitalist design tokens (apps/frontend/app/globals.css), light and dark, mapped onto Upptime's theme variables.
+  customHeadHtml: >-
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Noto+Serif:wght@400;700&display=swap">
+    <style>
+    html:root{--body-background-color:#faf9fa;--body-text-color:#1b1c1d;--card-background-color:#ffffff;--nav-background-color:#ffffff;--nav-border-bottom-color:#c3c6d5;--nav-current-border-bottom-color:#094cb2;--card-border-color:#c3c6d5;--down-border-left-color:#ba1a1a;--down-background-color:#ffdad6;--degraded-border-left-color:#d97706;--up-border-left-color:#166534;--tag-color:#ffffff;--tag-up-background-color:#166534;--tag-down-background-color:#ba1a1a;--tag-degraded-background-color:#d97706;--change-background-color:#d97706;--error-button-border-color:#094cb2;--error-button-background-color:#094cb2;--error-button-color:#ffffff;--submit-button-border-color:#094cb2;--submit-button-background-color:#094cb2;--submit-button-color:#ffffff;--cap-muted:#434653;--cap-link:#094cb2}
+    @media (prefers-color-scheme:dark){html:root{--body-background-color:#000000;--body-text-color:#ebebeb;--card-background-color:#141414;--nav-background-color:#0e0e0e;--nav-border-bottom-color:#262626;--nav-current-border-bottom-color:#b1c5ff;--card-border-color:#262626;--down-border-left-color:#ff6b6b;--down-background-color:#5c1a1a;--degraded-border-left-color:#fbbf24;--up-border-left-color:#4edea3;--tag-color:#000000;--tag-up-background-color:#4edea3;--tag-down-background-color:#ff6b6b;--tag-degraded-background-color:#fbbf24;--change-background-color:#fbbf24;--error-button-border-color:#b1c5ff;--error-button-background-color:#b1c5ff;--error-button-color:#00295f;--submit-button-border-color:#b1c5ff;--submit-button-background-color:#b1c5ff;--submit-button-color:#00295f;--cap-muted:#a3a3a3;--cap-link:#b1c5ff}}
+    body{font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:var(--body-background-color);color:var(--body-text-color);-webkit-font-smoothing:antialiased}
+    h1,h2,h3,h4{font-family:"Noto Serif",Georgia,serif;font-weight:700;letter-spacing:-0.01em}
+    main a,footer a{color:var(--cap-link)}
+    nav{border-bottom:1px solid var(--nav-border-bottom-color)}
+    article{border-radius:12px;border:1px solid var(--card-border-color);box-shadow:none}
+    .tag{border-radius:999px;font-weight:600}
+    footer,.muted,time{color:var(--cap-muted)}
+    </style>
